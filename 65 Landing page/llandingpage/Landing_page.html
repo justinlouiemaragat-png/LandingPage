@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVSU Lost & Found</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .hero-bg {
+      background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                  url('36fa40c5-473a-4a6c-a050-05ab302b5b09.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+
+  <nav class="bg-white border-b shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 bg-green-700 rounded-2xl flex items-center justify-center text-white text-3xl font-bold">
+          📍
+        </div>
+        <div>
+          <span class="text-2xl font-bold text-gray-900">CvSU</span>
+          <span class="text-2xl font-semibold text-green-700">Lost & Found</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-8 text-gray-600 font-medium">
+        <a href="#find-lost" class="hover:text-green-700">Find Lost Items</a>
+        <a href="#recent-postings" class="hover:text-green-700">Recent Postings</a>
+        <a href="#contacts" class="hover:text-green-700">Contacts</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section class="hero-bg text-white py-28">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h1 id="find-lost" class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+        CvSU Lost & Found System
+      </h1>
+      <p class="text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
+        Helping Cavite State University students, faculty, and staff recover their lost belongings quickly and safely.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl p-2 shadow-2xl">
+        <div class="flex items-center bg-gray-100 rounded-3xl p-2">
+          <div class="flex-1 flex items-center gap-3 px-6">
+            <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+            <input 
+              id="searchInput"
+              type="text" 
+              placeholder="Search for lost ID, phone, bag, notebook..." 
+              class="flex-1 bg-transparent outline-none text-gray-800 text-lg placeholder-gray-500"
+              onkeypress="if(event.key === 'Enter') searchItems()">
+          </div>
+          <button onclick="searchItems()" 
+                  class="bg-green-700 hover:bg-green-800 text-white px-10 py-4 rounded-3xl font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-search"></i>
+            Search
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 flex justify-center gap-8 text-sm">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-check text-green-400"></i>
+          <span>Campus-wide Service</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-check text-green-400"></i>
+          <span>Safe & Transparent</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-check text-green-400"></i>
+          <span>Student & Admin Supported</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="bg-green-700 text-white py-4">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center md:justify-between items-center gap-4 text-sm">
+      <div><strong>System Administrator:</strong> Justin Louie Maragat</div>
+      <div class="flex items-center gap-6">
+        <div><i class="fa-solid fa-envelope"></i> jlmaragat@gmail.com</div>
+        <div><i class="fa-solid fa-phone"></i> 0991 619 4386</div>
+      </div>
+      <div class="text-green-200 text-xs">Cavite State University • Silang Campus</div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Common Lost Items</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+      <div class="bg-white p-6 rounded-3xl text-center hover:shadow-lg transition cursor-pointer">
+        <div class="text-5xl mb-4">🪪</div>
+        <div class="font-semibold">School ID</div>
+      </div>
+      <div class="bg-white p-6 rounded-3xl text-center hover:shadow-lg transition cursor-pointer">
+        <div class="text-2xl mb-4">📱</div>
+        <div class="font-semibold">Mobile Phone</div>
+      </div>
+      <div class="bg-white p-6 rounded-3xl text-center hover:shadow-lg transition cursor-pointer">
+        <div class="text-2xl mb-4">🎒</div>
+        <div class="font-semibold">Backpack</div>
+      </div>
+      <div class="bg-white p-6 rounded-3xl text-center hover:shadow-lg transition cursor-pointer">
+        <div class="text-2xl mb-4">💻</div>
+        <div class="font-semibold">Laptop</div>
+      </div>
+      <div class="bg-white p-6 rounded-3xl text-center hover:shadow-lg transition cursor-pointer">
+        <div class="text-2xl mb-4">📚</div>
+        <div class="font-semibold">Books & Notebooks</div>
+      </div>
+      <div class="bg-white p-6 rounded-3xl text-center hover:shadow-lg transition cursor-pointer">
+        <div class="text-2xl mb-4">🔑</div>
+        <div class="font-semibold">Keys</div>
+      </div>
+    </div>
+  </section>
+
+    <br>
+  <section>
+        <div>
+          <h2 class="text-3xl font-bold text-center mb-12">Step-By-Step Process</h2>
+          <ul class="text-base text-gray-700 mt-4 max-w-4xl mx-auto px-2 text-left">
+            <li> ✔️ Step 1: Report<br>User submits details of a lost or found item.</li><br>
+            <li> ✔️ Step 2: Verification<br>Admin reviews and approves the report.</li><br>
+            <li> ✔️ Step 3: Search & Match<br>Users browse approved lost and found listings.</li><br>
+            <li> ✔️ Step 4: Claim<br>Owner submits proof of ownership and claims the item.</li><br>
+          </ul>
+        </div>
+    </section>
+    <br>
+    <br>
+
+  <section>
+    <div>
+      <h1 class="text-3xl font-bold text-center mb-12">
+    About the System
+      </h1>
+      <p class="text-base text-gray-700 mt-4 max-w-5xl mx-auto px-2 text-center">
+        The CvSU Lost and Found System is a web-based platform developed to provide a convenient, secure, and organized solution for managing lost and found items within the Cavite State University community. The system allows students, faculty members, and staff to easily report lost belongings, submit found items, upload relevant photos, and monitor the status of their reports in real time.
+
+By replacing traditional bulletin board postings and manual record-keeping, the platform streamlines the process of reconnecting lost items with their rightful owners. Users can browse item listings, search through reports, and communicate through the system to verify ownership and facilitate item retrieval. The platform also includes administrative features that help ensure the accuracy and legitimacy of posted reports.
+
+Through the use of technology, the CvSU Lost and Found System promotes responsibility, transparency, and cooperation among members of the university community. Its goal is to create a more efficient and reliable lost-and-found process while fostering a safer and more supportive campus environment for everyone.
+
+      </p>
+    </div>
+  </section>
+  
+  <!-- Recent Items -->
+  <section class="bg-gray-100 py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 id="recent-postings" class="text-3xl font-bold mb-10 text-center">Recent Postings</h2>
+      <div class="grid md:grid-cols-3 gap-8" id="recentItems">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+     
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="flex justify-center items-center gap-3 mb-6">
+        <div class="w-10 h-10 bg-green-700 rounded-2xl flex items-center justify-center text-white text-3xl">📍</div>
+        <span id = "contacts" class="text-3xl font-bold text-white">CvSU Lost & Found</span>
+      </div>
+      <p class="mb-2">Official Lost and Found System of Cavite State University Silang Campus</p>
+      <p class="text-sm">Managed by Justin Louie Maragat • jlmaragat@gmail.com • 0991 619 4386</p>
+      
+    </div>
+  </footer>
+
+  <script>
+    function searchItems() {
+      const query = document.getElementById('searchInput').value.trim();
+      if (query) {
+        alert(`🔍 Searching for "${query}" within CVSU Campus...`);
+      } else {
+        alert("Please enter what you are looking for.");
+      }
+    }
+
+  
+    const recentItemsHTML = `
+      <div class="bg-white rounded-3xl overflow-hidden hover:shadow-lg transition">
+        <div class="h-52 bg-gray-200 flex items-center justify-center text-6xl">🪪</div>
+        <div class="p-6">
+          <span class="text-sm font-medium text-red-500">LOST</span>
+          <h4 class="font-semibold mt-2">CVSU Student ID - John Dela Cruz</h4>
+          <p class="text-sm text-gray-600 mt-1">Near CAS Building • 3 hours ago</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl overflow-hidden hover:shadow-lg transition">
+        <div class="h-52 bg-gray-200 flex items-center justify-center text-6xl">📱</div>
+        <div class="p-6">
+          <span class="text-sm font-medium text-emerald-500">FOUND</span>
+          <h4 class="font-semibold mt-2">Samsung Galaxy A35 (Black)</h4>
+          <p class="text-sm text-gray-600 mt-1">Main Library • Yesterday</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl overflow-hidden hover:shadow-lg transition">
+        <div class="h-52 bg-gray-200 flex items-center justify-center text-6xl">🎒</div>
+        <div class="p-6">
+          <span class="text-sm font-medium text-red-500">LOST</span>
+          <h4 class="font-semibold mt-2">Gray Jansport Backpack</h4>
+          <p class="text-sm text-gray-600 mt-1">Engineering Building • 2 days ago</p>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('recentItems').innerHTML = recentItemsHTML;
+  </script>
+</body>
+</html>
